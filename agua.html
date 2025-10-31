@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Qué es UX/UI?</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* style.css - Estilo único para página UX/UI */
+
+    /* Variables de colores y fuentes */
+    :root {
+      --primary: #4A6CF7;
+      --primary-dark: #3451d1;
+      --secondary: #181a1b;
+      --accent: #FF6B6B;
+      --light: #F8F9FA;
+      --dark: #212529;
+      --gradient: linear-gradient(135deg, #142d48 0%, #2e5bed 100%);
+      --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+      --border-radius: 10px;
+    }
+
+    /* Estilos generales */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: var(--light);
+      overflow-x: hidden;
+    }
+
+    /* Navbar personalizada */
+    .navbar {
+      background: var(--gradient) !important;
+      box-shadow: var(--shadow);
+      padding: 0.8rem 0;
+      transition: var(--transition);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .navbar-nav .nav-link {
+      color: rgba(255, 255, 255, 0.85) !important;
+      font-weight: 500;
+      margin: 0 5px;
+      padding: 8px 15px !important;
+      border-radius: 30px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .navbar-nav .nav-link.active {
+      color: white !important;
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: white !important;
+      background-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .navbar-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: white;
+      transition: var(--transition);
+      transform: translateX(-50%);
+    }
+
+    .navbar-nav .nav-link:hover::after {
+      width: 70%;
+    }
+
+    /* Encabezado con efecto de gradiente */
+    header {
+      background: var(--gradient) !important;
+      padding: 4rem 0 !important;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('agua-37194151.webp') no-repeat center center/cover;
+    }
+
+    header h1 {
+      font-weight: 800;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      position: relative;
+    }
+
+    /* Sección principal */
+    section.container {
+      padding: 5rem 0;
+    }
+
+    .row.align-items-center {
+      gap: 30px;
+    }
+
+    h2 {
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--gradient);
+      border-radius: 2px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      color: var(--secondary);
+    }
+
+    /* Tarjetas de concepto */
+    .concept-card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      height: 100%;
+      border-top: 4px solid var(--primary);
+    }
+
+    .concept-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .concept-card.ui-card {
+      border-top-color: var(--accent);
+    }
+
+    .concept-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .ui-icon {
+      background: linear-gradient(135deg, var(--accent) 0%, #FF8E8E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Lista de características */
+    .feature-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .feature-list li {
+      padding: 0.5rem 0;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .feature-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Footer personalizado */
+    footer {
+      background: var(--dark) !important;
+      padding: 2rem 0 !important;
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient);
+    }
+
+    footer p {
+      color: rgba(255, 255, 255, 0.7);
+      margin: 0;
+    }
+
+    /* Animaciones sutiles */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    section.container, header, nav {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .img-fluid {
+        transform: none;
+        margin-top: 2rem;
+      }
+      
+      h2 {
+        font-size: 1.8rem;
+      }
+      
+      .concept-card {
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    /* Efectos de cursor interactivo */
+    body {
+      cursor: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNEExQ0Y3IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4='), auto;
+    }
+
+    a, button {
+      cursor: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSI2IiBmaWxsPSIjNEExQ0Y3Ii8+PC9zdmc+'), pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="agua.html">Cuidado del medio ambiente</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="inicio.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="agua.html">Cuidado del Agua</a></li>
+          <li class="nav-item"><a class="nav-link" href="animales.html">Cuidado de los Animales</a></li>
+          <li class="nav-item"><a class="nav-link" href="plastico.html">Reducción de Plástico</a></li>
+          <li class="nav-item"><a class="nav-link" href="reciclaje.html">Reciclaje</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="bg-primary text-white text-center py-4">
+    <h1>Como cuidar el agua</h1>
+    <p class="lead mt-3">Uso adecuado del agua</p>
+  </header>
+
+  <section class="container my-5">
+    <div class="row mb-5">
+      <div class="col-12">
+        <h2 class="text-center">Uso adecuado e inadecuado del agua</h2>
+      </div>
+    </div>
+
+    <div class="row mb-5">
+      <div class="col-md-6 mb-4">
+        <div class="concept-card">
+          <h2>💧</h2>
+          <h3>Uso adecuado del agua</h3>
+          <p>El uso adecuado del agua consiste en aprovechar este recurso natural de manera responsable, evitando su desperdicio y contaminación. Implica utilizar solo la cantidad necesaria para nuestras actividades diarias, como bañarse, lavar, cocinar o regar plantas, sin malgastarla.💦</p>
+                   
+          <h5 class="mt-4">Algunas formas de usar el agua adecuadamente son:</h5>
+          <ul class="feature-list">
+            <li>Cerrar la llave mientras no se usa.</li>
+            <li>Reparar fugas en grifos y tuberías.</li>
+            <li>Reutilizar el agua cuando sea posible, por ejemplo, para regar jardines.</li>
+            <li>Usar métodos de riego eficientes en la agricultura, como el riego por goteo.</li>
+            <li>No tirar basura ni químicos en ríos, lagos o drenajes.</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="col-md-6 mb-4">
+        <div class="concept-card ui-card">
+          <h2>🚱</h2>
+          <h3>Uso inadecuado del agua</h3>
+          <p>El uso inadecuado del agua ocurre cuando se desperdicia o se contamina este recurso esencial para la vida. Esto sucede al dejar llaves abiertas innecesariamente, regar en horas de mucho sol, lavar autos con manguera por largo tiempo o arrojar basura y productos químicos a ríos y lagos.</p>
+          
+          
+          <h5 class="mt-4">Características del uso inadecuado del agua</h5>
+          <ul class="feature-list">
+            <li>Desperdicio: se deja correr el agua sin necesidad, como al lavar o bañarse.</li>
+            <li>Contaminación: se arrojan desechos, aceites o químicos al agua.</li>
+            <li>Descuido: no se reparan fugas ni se controla el consumo.</li>
+            <li>Exceso de consumo: se usa más agua de la necesaria en actividades domésticas, agrícolas o industriales.</li>
+            <li>Falta de conciencia: no se valora la importancia del agua ni se piensa en su escasez.</li>
+            <li>Prácticas ineficientes: se utilizan métodos de riego o limpieza que gastan demasiada agua.</li>
+             <li>Impacto ambiental: provoca la reducción de fuentes de agua y afecta a plantas, animales y seres humanos.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-dark text-white text-center py-3">
+    <p>© 2025 | Como cuidar el medio ambiente</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
